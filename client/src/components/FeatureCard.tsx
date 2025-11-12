@@ -9,7 +9,7 @@ interface FeatureCardProps {
 
 export default function FeatureCard({ icon: Icon, title, description }: FeatureCardProps) {
   return (
-    <Card className="p-6 hover-elevate active-elevate-2 transition-all cursor-pointer border-primary/10 hover:border-primary/30 bg-gradient-to-br from-card to-card/50" data-testid={`feature-${title.toLowerCase().replace(/\s+/g, "-")}`}>
+    <Card className="p-6 hover-elevate active-elevate-2 transition-all cursor-pointer border-primary/10 hover:border-primary/30 bg-card" data-testid={`feature-${title.toLowerCase().replace(/\s+/g, "-")}`}>
       <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4">
         <Icon className="w-6 h-6 text-accent" />
       </div>

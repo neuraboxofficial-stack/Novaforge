@@ -12,7 +12,7 @@ export default function CTASection() {
           Ready to build the <span className="gradient-text">future?</span>
         </h2>
         <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
-          Join thousands of developers who are shipping faster with AI-powered assistance. Start your free trial today.
+          Join thousands of developers who are shipping faster with LumixCore technology. Start your free trial today.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

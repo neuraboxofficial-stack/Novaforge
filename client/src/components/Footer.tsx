@@ -41,12 +41,12 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-white font-bold text-lg">AI</span>
+                <span className="text-white font-bold text-sm">LX</span>
               </div>
-              <span className="font-display font-bold text-lg">CodeLaunch</span>
+              <span className="font-display font-bold text-lg">LumixCode</span>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
-              AI-powered coding platform for the modern developer.
+              LumixCore technology for the modern developer.
             </p>
             <div className="flex items-center gap-3">
               {socials.map((social) => (
@@ -133,7 +133,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t text-center">
           <p className="text-sm text-muted-foreground">
-            © 2025 CodeLaunch. All rights reserved.
+            © 2025 LumixCode. All rights reserved.
           </p>
         </div>
       </div>

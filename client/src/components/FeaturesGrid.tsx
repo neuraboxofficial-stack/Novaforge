@@ -15,7 +15,7 @@ const features = [
   {
     icon: TestTube,
     title: "Test",
-    description: "Automated testing suite that catches bugs before they reach production with AI-driven test generation.",
+    description: "Automated testing suite that catches bugs before they reach production with intelligent test generation.",
   },
   {
     icon: Rocket,
@@ -38,7 +38,7 @@ export default function FeaturesGrid() {
             Everything you need to <span className="gradient-text">ship faster</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            From idea to deployment in minutes, not months. Our AI-powered platform handles the heavy lifting.
+            From idea to deployment in minutes, not months. LumixCore technology handles the heavy lifting.
           </p>
         </div>
 

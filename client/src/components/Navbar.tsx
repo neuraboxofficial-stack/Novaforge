@@ -11,9 +11,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 gap-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <span className="text-white font-bold text-lg">AI</span>
+              <span className="text-white font-bold text-sm">LX</span>
             </div>
-            <span className="font-display font-bold text-lg">CodeLaunch</span>
+            <span className="font-display font-bold text-lg">LumixCode</span>
           </div>
 
           <div className="hidden md:flex items-center gap-6">

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, Sparkles } from "lucide-react";
-import heroBackground from "@assets/generated_images/Futuristic_AI_tech_background_8bb2eda2.png";
 
 export default function HeroSection() {
   const [projectInput, setProjectInput] = useState("");
@@ -12,18 +11,17 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroBackground})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/80 to-background" />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-background via-background to-muted/30">
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary/5 to-accent/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-8 animate-float">
           <Sparkles className="w-4 h-4 text-accent" />
-          <span className="text-sm font-medium text-accent">AI-Powered Development</span>
+          <span className="text-sm font-medium text-accent">Powered by LumixCore Technology</span>
         </div>
 
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
@@ -35,23 +33,23 @@ export default function HeroSection() {
         </h1>
 
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12">
-          Build the future with our AI-powered coding platform. Plan, write, test, deploy, and earn with intelligent assistance.
+          Build the future with LumixCore technology. Plan, write, test, deploy, and earn with intelligent assistance.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mb-8">
           <div className="w-full sm:flex-1">
             <Input
               type="text"
-              placeholder="Describe your project idea..."
+              placeholder="What can I build for you today?"
               value={projectInput}
               onChange={(e) => setProjectInput(e.target.value)}
-              className="h-12 text-base bg-card border-primary/20 focus:border-primary"
+              className="h-14 text-base bg-card border-primary/20 focus:border-primary shadow-lg"
               data-testid="input-project-idea"
             />
           </div>
           <Button
             size="lg"
-            className="w-full sm:w-auto h-12 px-8 animate-glow"
+            className="w-full sm:w-auto h-14 px-8 animate-glow text-base"
             onClick={handleStartProject}
             data-testid="button-start-building"
           >
@@ -60,16 +58,16 @@ export default function HeroSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button variant="outline" size="lg" className="backdrop-blur-sm" data-testid="button-import-figma">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+          <Button variant="outline" size="lg" className="h-12" data-testid="button-import-figma">
             Import from Figma
           </Button>
-          <Button variant="outline" size="lg" className="backdrop-blur-sm" data-testid="button-import-github">
+          <Button variant="outline" size="lg" className="h-12" data-testid="button-import-github">
             Import from GitHub
           </Button>
         </div>
 
-        <p className="text-sm text-muted-foreground mt-8">
+        <p className="text-sm text-muted-foreground">
           No credit card required • Free 14-day trial • Cancel anytime
         </p>
       </div>
