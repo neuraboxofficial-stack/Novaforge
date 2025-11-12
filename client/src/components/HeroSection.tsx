@@ -1,10 +1,29 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Mic, Upload, Lock, Send, Sparkles } from "lucide-react";
+import { SiReact, SiVuedotjs, SiAngular, SiSvelte, SiNextdotjs, SiNuxtdotjs, SiRemix, SiAstro, SiFigma, SiNotion, SiLinear, SiSlack } from "react-icons/si";
+
+const frameworks = [
+  { name: "React", icon: SiReact },
+  { name: "Vue", icon: SiVuedotjs },
+  { name: "Angular", icon: SiAngular },
+  { name: "Svelte", icon: SiSvelte },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "Nuxt", icon: SiNuxtdotjs },
+];
+
+const integrations = [
+  { name: "Remix", icon: SiRemix },
+  { name: "Astro", icon: SiAstro },
+  { name: "Figma", icon: SiFigma },
+  { name: "Notion", icon: SiNotion },
+  { name: "Linear", icon: SiLinear },
+  { name: "Slack", icon: SiSlack },
+];
 
 export default function HeroSection() {
   const [projectInput, setProjectInput] = useState("");
+  const [isPublic, setIsPublic] = useState(true);
 
   const handleStartProject = () => {
     console.log("Starting project with:", projectInput);
@@ -18,58 +37,102 @@ export default function HeroSection() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary/5 to-accent/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-8 animate-float">
           <Sparkles className="w-4 h-4 text-accent" />
-          <span className="text-sm font-medium text-accent">Powered by LumixCore Technology</span>
+          <span className="text-sm font-medium text-accent">LUMIXCORE RAISES $15M SEED FUNDING</span>
         </div>
 
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
-          <span className="gradient-text">Dream It.</span>
-          <br />
-          <span className="gradient-text">Launch It.</span>
-          <br />
-          <span className="gradient-text">Monetize It.</span>
+          Think It. Type It. Launch It.
         </h1>
 
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12">
-          Build the future with LumixCore technology. Plan, write, test, deploy, and earn with intelligent assistance.
+          Build production-ready <span className="underline underline-offset-4">web app.</span>
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mb-8">
-          <div className="w-full sm:flex-1">
-            <Input
-              type="text"
-              placeholder="What can I build for you today?"
-              value={projectInput}
-              onChange={(e) => setProjectInput(e.target.value)}
-              className="h-14 text-base bg-card border-primary/20 focus:border-primary shadow-lg"
-              data-testid="input-project-idea"
-            />
+        <div className="max-w-3xl mx-auto mb-6">
+          <div className="bg-white dark:bg-card rounded-2xl shadow-2xl p-6 border border-border">
+            <div className="flex items-start gap-3">
+              <button className="mt-1 p-2 hover-elevate active-elevate-2 rounded-md" data-testid="button-mic">
+                <Mic className="w-5 h-5 text-muted-foreground" />
+              </button>
+              
+              <div className="flex-1">
+                <textarea
+                  value={projectInput}
+                  onChange={(e) => setProjectInput(e.target.value)}
+                  placeholder="What can I build for you today?"
+                  className="w-full bg-transparent border-none outline-none resize-none text-base placeholder:text-muted-foreground min-h-[60px] py-2"
+                  rows={3}
+                  data-testid="input-project-idea"
+                />
+              </div>
+
+              <button 
+                className="mt-1 p-2.5 bg-primary text-primary-foreground rounded-full hover-elevate active-elevate-2 transition-all animate-glow"
+                onClick={handleStartProject}
+                data-testid="button-submit"
+              >
+                <Send className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between mt-4 pt-4 border-t">
+              <div className="flex items-center gap-2">
+                <button className="flex items-center gap-2 px-3 py-1.5 text-sm hover-elevate active-elevate-2 rounded-md" data-testid="button-import">
+                  <Upload className="w-4 h-4 text-muted-foreground" />
+                  <span className="text-muted-foreground font-medium">Import</span>
+                </button>
+              </div>
+
+              <button
+                onClick={() => setIsPublic(!isPublic)}
+                className="flex items-center gap-2 px-3 py-1.5 text-sm hover-elevate active-elevate-2 rounded-md"
+                data-testid="button-public-toggle"
+              >
+                <Lock className="w-4 h-4 text-muted-foreground" />
+                <span className="text-muted-foreground font-medium">{isPublic ? "Public" : "Private"}</span>
+              </button>
+            </div>
           </div>
-          <Button
-            size="lg"
-            className="w-full sm:w-auto h-14 px-8 animate-glow text-base"
-            onClick={handleStartProject}
-            data-testid="button-start-building"
-          >
-            Start Building
-            <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-          <Button variant="outline" size="lg" className="h-12" data-testid="button-import-figma">
-            Import from Figma
-          </Button>
-          <Button variant="outline" size="lg" className="h-12" data-testid="button-import-github">
-            Import from GitHub
-          </Button>
-        </div>
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-card/50 dark:bg-card/30 backdrop-blur-sm rounded-xl p-4 border border-border/50">
+            <div className="flex items-center gap-8 justify-center flex-wrap">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-medium text-muted-foreground uppercase">Frameworks</span>
+                <div className="flex items-center gap-2">
+                  {frameworks.map((framework) => (
+                    <button
+                      key={framework.name}
+                      className="p-2 rounded-md hover-elevate active-elevate-2 transition-all group"
+                      data-testid={`framework-${framework.name.toLowerCase()}`}
+                    >
+                      <framework.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-        <p className="text-sm text-muted-foreground">
-          No credit card required • Free 14-day trial • Cancel anytime
-        </p>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-medium text-muted-foreground uppercase">Integrations</span>
+                <div className="flex items-center gap-2">
+                  {integrations.map((integration) => (
+                    <button
+                      key={integration.name}
+                      className="p-2 rounded-md hover-elevate active-elevate-2 transition-all group"
+                      data-testid={`integration-${integration.name.toLowerCase()}`}
+                    >
+                      <integration.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
