@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Mic, Upload, Lock, Send, Sparkles } from "lucide-react";
 import { SiReact, SiVuedotjs, SiAngular, SiSvelte, SiNextdotjs, SiNuxtdotjs, SiRemix, SiAstro, SiFigma, SiNotion, SiLinear, SiSlack } from "react-icons/si";
@@ -24,6 +24,22 @@ const integrations = [
 export default function HeroSection() {
   const [projectInput, setProjectInput] = useState("");
   const [isPublic, setIsPublic] = useState(true);
+  const [displayedText, setDisplayedText] = useState("");
+  const fullText = "Dream It. Launch It. Monetize It.";
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const typingInterval = setInterval(() => {
+      if (currentIndex <= fullText.length) {
+        setDisplayedText(fullText.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(typingInterval);
+      }
+    }, 80);
+
+    return () => clearInterval(typingInterval);
+  }, []);
 
   const handleStartProject = () => {
     console.log("Starting project with:", projectInput);
@@ -43,8 +59,9 @@ export default function HeroSection() {
           <span className="text-sm font-medium text-accent">LUMIXCORE RAISES $15M SEED FUNDING</span>
         </div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
-          Think It. Type It. Launch It.
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight min-h-[1.2em]">
+          {displayedText}
+          <span className="animate-pulse">|</span>
         </h1>
 
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12">
