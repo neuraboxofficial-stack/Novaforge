@@ -1,11 +1,11 @@
-import { SiGithub, SiX, SiLinkedin, SiDiscord } from "react-icons/si";
+import { SiX, SiLinkedin, SiDiscord } from "react-icons/si";
+import logoImage from "@assets/image_1762946655916.png";
 
 const footerLinks = {
   product: [
     { name: "Features", href: "#features" },
     { name: "Pricing", href: "#pricing" },
     { name: "Integrations", href: "#integrations" },
-    { name: "Changelog", href: "#" },
   ],
   company: [
     { name: "About", href: "#" },
@@ -27,7 +27,6 @@ const footerLinks = {
 };
 
 const socials = [
-  { name: "GitHub", icon: SiGithub, href: "#" },
   { name: "X", icon: SiX, href: "#" },
   { name: "LinkedIn", icon: SiLinkedin, href: "#" },
   { name: "Discord", icon: SiDiscord, href: "#" },
@@ -39,11 +38,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           <div className="col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-white font-bold text-sm">LX</span>
-              </div>
-              <span className="font-display font-bold text-lg">LumixCode</span>
+            <div className="mb-4">
+              <img src={logoImage} alt="LumixCode" className="h-8" />
             </div>
             <p className="text-sm text-muted-foreground mb-4">
               LumixCore technology for the modern developer.
